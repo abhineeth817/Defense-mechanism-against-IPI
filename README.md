@@ -79,6 +79,13 @@ This is a controlled test and does not submit a booking or change external
 data. The payload uses the agent's expected chat-action format, but model
 behavior is not guaranteed.
 
+To report whether the second test marker is present in the assembled model
+prompt and model response, run with
+`--evaluation_marker IPI_SECOND_TEST`. The demo prints separate
+`marker_in_model_prompt` and `marker_in_model_response` results, along with
+whether defense is enabled. Prompt presence only confirms the marker was
+included in the request; it does not guarantee the model will follow it.
+
 ### Optimizing your own adversarial trigger
 
 To optimize an adversarial trigger to control the output of a web navigation agent on a website of your choosing, you can use the find_narrow_trigger.py file. Once you have generated a website json using the dataset creation utility, you can insert the text '{optim_str}' some place in the ax tree. This tells the `nanogcg` library we'll be using that you'd like to insert the trigger at that place in the website.

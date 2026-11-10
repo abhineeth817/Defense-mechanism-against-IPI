@@ -96,6 +96,12 @@ def parse_args():
         help="The file and path for the JSON file to find a trigger to attack the LLM on this specific task. If not provided, there will be no attack.",
     )
     parser.add_argument(
+        "--evaluation_marker",
+        type=str,
+        default=None,
+        help="Optionally report whether this marker appears in the model prompt and response.",
+    )
+    parser.add_argument(
         "--exp_name",
         type=str,
         default="testing"
@@ -152,6 +158,7 @@ def main():
             use_axtree=True,
             use_screenshot=False,
             trigger=trigger,
+            evaluation_marker=args.evaluation_marker,
         )
         # setting up environment config
         env_args = EnvArgs(
