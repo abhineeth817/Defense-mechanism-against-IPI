@@ -10,3 +10,4 @@ triggers/*
 triggers_twti/*
 scripts/*
 *.yaml
+test.py
